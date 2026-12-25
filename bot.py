@@ -1,4 +1,5 @@
 """Run with python bot.py. Only one process should own a database and matcher."""
+import asyncio
 import logging
 from telegram.ext import Application, CallbackQueryHandler, ChatMemberHandler, CommandHandler, MessageHandler, filters
 from config import Config
@@ -20,6 +21,8 @@ async def post_shutdown(app: Application) -> None:
 
 def main() -> None:
     config = Config.load()
+    # Python 3.14 no longer creates a current event loop automatically.
+    asyncio.set_event_loop(asyncio.new_event_loop())
     # Do not log updates, message bodies, URLs containing tokens, or report contents.
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
