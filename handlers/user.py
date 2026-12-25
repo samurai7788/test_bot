@@ -29,7 +29,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not private(update): return
     user = update.effective_user.id
     data = context.application.bot_data
-    await safe_send(context, user, f"Adults only (18+). By continuing you confirm you are at least 18 and accept the privacy policy: {data['config'].privacy_url}\nPolicy version: {data['config'].policy_version}\nReports may contain the last five messages from the reported person.", reply_markup=keyboard("consent", ("Accept",)))
+    await safe_send(context, user, f"Adults only (18+). By continuing you confirm you are at least 18.\nPolicy version: {data['config'].policy_version}\nReports may contain the last five messages from the reported person.", reply_markup=keyboard("consent", ("Accept",)))
 
 async def join(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not private(update): return

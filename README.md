@@ -1,10 +1,10 @@
 # Anonymous adult chat bot
 
-A single-process Python 3.10+ Telegram bot. Users confirm an 18+ notice and privacy policy, select gender and age, and enter a FIFO queue. All adult profiles match; no preference feature was specified. /start presents the notice, /join enters the queue, /stop and /next end the chat or waiting state. /next does not automatically rejoin: selection is required again. /report offers reasons during an active chat. Only private chats are supported.
+A single-process Python 3.10+ Telegram bot. Users confirm an 18+ notice, select gender and age, and enter a FIFO queue. All adult profiles match; no preference feature was specified. /start presents the notice, /join enters the queue, /stop and /next end the chat or waiting state. /next does not automatically rejoin: selection is required again. /report offers reasons during an active chat. Only private chats are supported.
 
 ## Setup
 
-1. Create a bot with BotFather and obtain its token. Publish a privacy policy explaining these data practices, your operator/contact details and any applicable legal obligations.
+1. Create a bot with BotFather and obtain its token.
 2. Create and activate a virtual environment; `pip install -r requirements.txt`.
 3. Copy `.env.example` to `.env`, edit it, and export the variables into the process environment (for example `set -a; . ./.env; set +a`). The application reads environment variables; it does not load `.env` automatically.
 4. Run `python bot.py`. Polling is the default. Run exactly one instance: queue and pairs are in process memory and are lost on restart. Protect the SQLite file and backups with OS permissions; exclude `.env` and the database from version control.
