@@ -26,5 +26,5 @@ class Config:
         secret = os.getenv("WEBHOOK_SECRET", "").strip() or None
         if url and (not url.startswith("https://") or not secret or not re.fullmatch(r"[A-Za-z0-9_-]{1,256}", secret)):
             raise ValueError("Webhook requires HTTPS WEBHOOK_URL and WEBHOOK_SECRET (1-256 letters, digits, _ or -)")
-        return cls(required("BOT_TOKEN"), ids, required("POLICY_VERSION"),
+        return cls(required("BOT_TOKEN"), ids, os.getenv("POLICY_VERSION", "2026-01").strip() or "2026-01",
                    os.getenv("DB_PATH", "bot.sqlite3"), url, secret, os.getenv("LISTEN", "127.0.0.1"), int(os.getenv("PORT", "8443")))
